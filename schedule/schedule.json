@@ -179,6 +179,9 @@
     "2027-01-06": {
       "lunch": "closed",
       "dinner": "closed"
+    },
+    "2027-01-31": {
+      "lunch": "private"
     }
   }
 }
