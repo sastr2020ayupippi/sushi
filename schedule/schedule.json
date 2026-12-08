@@ -182,6 +182,18 @@
     },
     "2027-01-31": {
       "lunch": "private"
+    },
+    "2027-01-13": {
+      "lunch": "closed",
+      "dinner": "closed"
+    },
+    "2027-01-20": {
+      "lunch": "closed",
+      "dinner": "closed"
+    },
+    "2027-01-27": {
+      "lunch": "closed",
+      "dinner": "closed"
     }
   }
 }
