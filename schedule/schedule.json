@@ -154,7 +154,8 @@
       "dinner": "open"
     },
     "2027-01-10": {
-      "dinner": "private"
+      "dinner": "private",
+      "lunch": "private"
     },
     "2027-01-01": {
       "lunch": "closed",
