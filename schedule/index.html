@@ -15,18 +15,6 @@
 <div class="head"><h1>町屋割烹おかげ</h1><p>営業日のご案内<br>最新の営業状況をこちらでご確認いただけます。</p></div>
 <div class="card" style="margin-bottom:0;text-align:center"><div style="font-size:16px;color:#777">今日のおかげ｜12/11（金）</div><div style="font-size:25px;font-weight:700;margin-top:8px;line-height:1.6">昼 ◎　夜 ○</div><div style="font-size:14px;color:#666;line-height:1.8;margin-top:12px">◎ 十分に空席あり　○ 空席あり　△ 残りわずか<br>※通常の夜営業は当日17:00までのご予約制です。</div></div>
 <!-- 次年度の寿司懐石告知用に保存：<a class="btn" href="https://sastr2020ayupippi.github.io/sushi/">🍣 5周年特別 寿司懐石｜最新予約状況</a> -->
-<a class="btn" href="./roastbeef/">和風ローストビーフ｜販売のご案内</a>
-<!-- 来年の御節告知用：template 内の案内を取り出し、年と受付状況を更新して再掲。 -->
-<template id="osechi-announcement-template"><div class="btn">🎍 2027年 御節｜ご予約完売<br><span style="font-size:14px;font-weight:400;color:#666">おかげさまで予定数に達しました。ありがとうございます。</span></div></template>
-<div class="btn" id="seasonal-kobako">
-  🦀 12月限定｜香箱蟹コース<br>
-  <span style="display:block;font-size:15px;font-weight:400;line-height:1.7;color:#555;margin-top:5px">12/1〜12/25｜お一人様 15,000円（税込）<br>全8品（お食事・デザート付き）<br>ご予約は3日前までにお願いいたします。</span>
-  <a style="display:inline-block;margin-top:7px;font-size:15px;color:#333;text-underline-offset:3px" href="https://okage-machiyakappo.jp/reservation/">香箱蟹コースのご予約・お問い合わせ</a>
-  <span style="display:block;margin-top:5px;font-size:13px;font-weight:400;color:#555">「お祝い・法事・コースのご相談」からお申し込みください。</span>
-</div>
-<script>
-  if(new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())>"2026-12-25") document.getElementById("seasonal-kobako").remove();
-</script>
 <div class="card" style="margin-top:11px"><div class="month-nav" hidden><button type="button" id="prev-month" aria-label="前月">‹</button><span>営業カレンダー</span><button type="button" id="next-month" aria-label="翌月">›</button></div><section class="month-panel" data-month="2026-11"><div class="month"><strong>11<small style="font-size:17px"> 月</small></strong><span>2026</span></div>
 <div class="week"><div class="sun">日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div class="sat">土</div></div><div class="cal">
 <div class="day sun">1</div><div class="day">2</div><div class="day">3<div class="info">夜貸切</div></div><div class="day off">4<div class="rest">休</div></div><div class="day">5</div><div class="day">6</div><div class="day sat">7<div class="info">昼貸切</div></div>
@@ -113,6 +101,18 @@
 <div class="day muted">4</div>
 <div class="day muted">5</div>
 <div class="day muted">6</div></div></section><div class="legend">※「休」は休業日です。貸切・満席等の営業状況は変更になる場合があります。<br>※12/27（日）〜30（水）は御節の仕込みのため、通常営業をお休みいたします。12/31（木）は御節のお渡しのみです。</div></div>
+<a class="btn" href="./roastbeef/">和風ローストビーフ｜販売のご案内</a>
+<!-- 来年の御節告知用：template 内の案内を取り出し、年と受付状況を更新して再掲。 -->
+<template id="osechi-announcement-template"><div class="btn">🎍 2027年 御節｜ご予約完売<br><span style="font-size:14px;font-weight:400;color:#666">おかげさまで予定数に達しました。ありがとうございます。</span></div></template>
+<div class="btn" id="seasonal-kobako">
+  🦀 12月限定｜香箱蟹コース<br>
+  <span style="display:block;font-size:15px;font-weight:400;line-height:1.7;color:#555;margin-top:5px">12/1〜12/25｜お一人様 15,000円（税込）<br>全8品（お食事・デザート付き）<br>ご予約は3日前までにお願いいたします。</span>
+  <a style="display:inline-block;margin-top:7px;font-size:15px;color:#333;text-underline-offset:3px" href="https://okage-machiyakappo.jp/reservation/">香箱蟹コースのご予約・お問い合わせ</a>
+  <span style="display:block;margin-top:5px;font-size:13px;font-weight:400;color:#555">「お祝い・法事・コースのご相談」からお申し込みください。</span>
+</div>
+<script>
+  if(new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())>"2026-12-25") document.getElementById("seasonal-kobako").remove();
+</script>
 <div class="foot">ご予約・お問い合わせは公式LINEよりお願いいたします。<br>町屋割烹おかげ</div>
 </div>
 <script>
