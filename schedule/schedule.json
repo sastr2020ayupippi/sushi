@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "町屋割烹おかげ 営業カレンダー schedule/index.html",
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "status_values": {
     "open": "空席あり",
     "few": "残りわずか",
@@ -144,7 +144,8 @@
       "lunch": "open"
     },
     "2026-12-13": {
-      "dinner": "full"
+      "dinner": "full",
+      "lunch": "few"
     },
     "2026-12-06": {
       "lunch": "private",
