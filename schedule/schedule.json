@@ -11,6 +11,9 @@
   },
   "missing_status": "unknown (予約可と断定しないこと)",
   "days": {
+    "2027-01-09": {
+      "lunch": "private"
+    },
     "2026-11-04": {
       "lunch": "closed",
       "dinner": "closed"
