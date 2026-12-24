@@ -232,6 +232,10 @@
     "2026-12-24": {
       "lunch": "open",
       "dinner": "open"
+    },
+    "2027-01-19": {
+      "lunch": "closed",
+      "dinner": "closed"
     }
   }
 }
