@@ -241,6 +241,30 @@
     "2026-12-25": {
       "lunch": "open",
       "dinner": "open"
+    },
+    "2027-02-03": {
+      "lunch": "closed",
+      "dinner": "closed"
+    },
+    "2027-02-09": {
+      "lunch": "closed",
+      "dinner": "closed"
+    },
+    "2027-02-10": {
+      "lunch": "closed",
+      "dinner": "closed"
+    },
+    "2027-02-17": {
+      "lunch": "closed",
+      "dinner": "closed"
+    },
+    "2027-02-23": {
+      "lunch": "closed",
+      "dinner": "closed"
+    },
+    "2027-02-24": {
+      "lunch": "closed",
+      "dinner": "closed"
     }
   }
 }
