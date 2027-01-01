@@ -19,7 +19,8 @@ nav{padding:0 16px;background:var(--base);position:sticky;top:0;z-index:2;border
 .nav-inner a{min-height:45px;display:grid;place-items:center;text-align:center;text-decoration:none;border:1px solid #a7b0a6;border-radius:5px;font-size:.88rem;font-weight:700;background:#fff;padding:4px}
 .nav-inner a[aria-current="location"]{background:var(--green);border-color:var(--green);color:#fff}
 main{max-width:810px;margin:auto;padding:0 14px 44px}
-section{padding:25px 0 26px;border-bottom:1px solid var(--edge);scroll-margin-top:72px}
+section{padding:25px 0 26px;border-bottom:1px solid var(--edge);scroll-margin-top:calc(var(--nav-height,64px) + 8px)}
+.nav-inner a.seasonal-nav{grid-column:1/-1}
 h2{margin:0;font-size:1.65rem;font-weight:600}
 .sub{margin:4px 0 11px;color:var(--dim)}
 .paper{display:block;background:#fff;overflow:hidden;border:1px solid var(--edge);border-radius:5px}
@@ -44,6 +45,7 @@ figcaption{font-size:.94rem;font-weight:700;padding:0 0 7px}
 </header>
 <nav aria-label="メニューの種類"><div class="nav-inner">
 <a href="#lunch" aria-current="location">ランチ</a><a href="#alacarte">単品料理</a><a href="#course">お任せコース</a>
+<a href="#winter" class="seasonal-nav" id="winter-nav">1・2月限定特別懐石</a>
 </div></nav>
 <main>
 <section id="lunch" aria-labelledby="lunch-heading">
@@ -65,14 +67,29 @@ figcaption{font-size:.94rem;font-weight:700;padding:0 0 7px}
 <p class="sub">その日の食材を活かしたお任せコース。詳細は公式サイトをご覧ください。</p>
 <a class="button" href="https://okage-machiyakappo.jp/#menu">コースの内容を見る</a>
 </section>
+<section id="winter" aria-labelledby="winter-heading">
+<h2 id="winter-heading">1・2月限定特別懐石</h2>
+<div class="seasonal-course"><h3>冬の特別懐石</h3><p>ふぐの薄造り（てっさ）や河豚雑炊をお楽しみいただける冬季限定の懐石です。<br>7品程度／お一人様18,000円（税込）<br>ご予約は5日前までにお願い致します。</p></div>
+<a class="button" href="../schedule/winter-kaiseki/">特別懐石の内容を見る</a>
+</section>
 <footer class="foot"><a href="https://info.okage-machiyakappo.jp/schedule/">営業日・空席状況</a><a href="https://okage-machiyakappo.jp/reservation/">ご予約・お問い合わせ</a><a href="https://okage-machiyakappo.jp/">公式サイト</a></footer>
 </main><dialog id="enlarged" aria-label="メニュー画像の拡大" style="width:min(96vw,850px);max-height:92vh;padding:12px;border:1px solid #888;border-radius:8px"><form method="dialog" style="text-align:right"><button style="min-height:44px">閉じる</button></form><img id="enlarged-image" style="width:100%;height:auto" alt=""></dialog><script>
 const d=document.getElementById('enlarged'),z=document.getElementById('enlarged-image');document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const im=document.querySelector('[data-menu-image="'+b.dataset.zoom+'"]');z.src=im.src;z.alt=im.alt;d.showModal()}));
 </script><script>
 (() => {
   const nav = document.querySelector('nav[aria-label="メニューの種類"]');
+  const day = new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  if(day >= "2027-02-24"){document.getElementById("winter-nav")?.remove();document.getElementById("winter")?.remove();}
   const links = [...nav.querySelectorAll('a[href^="#"]')];
   const sections = links.map(a => document.getElementById(a.hash.slice(1)));
+  function adjustLayout() {
+    const navHeight=nav.offsetHeight;
+    document.documentElement.style.setProperty('--nav-height',navHeight+'px');
+    const main=document.querySelector('main'), footer=document.querySelector('.foot'), last=sections[sections.length-1];
+    main.style.paddingBottom=Math.max(44,window.innerHeight-navHeight-8-last.offsetHeight-footer.offsetHeight)+'px';
+  }
+  adjustLayout();
+  if(window.ResizeObserver){new ResizeObserver(adjustLayout).observe(nav);}
   function select(index) {
     links.forEach((a, i) => i === index
       ? a.setAttribute('aria-current', 'location')
@@ -103,7 +120,7 @@ const d=document.getElementById('enlarged'),z=document.getElementById('enlarged-
   links.forEach((a, i) => a.addEventListener('click', () => select(i)));
   window.addEventListener('hashchange', syncHash);
   window.addEventListener('scroll', scheduleSync, {passive:true});
-  window.addEventListener('resize', scheduleSync);
+  window.addEventListener('resize', () => {adjustLayout();scheduleSync();});
   syncHash();
 })();
 </script></body></html>
